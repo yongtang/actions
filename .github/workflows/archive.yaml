@@ -17,6 +17,7 @@ jobs:
           GH_REPO: yongtang/archive
           GH_TOKEN: ${{ secrets.TOKEN_ARCHIVE }}
           GH_THETA: ${{ secrets.TOKEN_THETA }}
+          GH_ALPACA: ${{ secrets.TOKEN_ALPACA }}
 
   cloudflare:
     runs-on: ubuntu-latest
