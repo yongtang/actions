@@ -18,15 +18,3 @@ jobs:
           GH_TOKEN: ${{ secrets.TOKEN_ARCHIVE }}
           GH_THETA: ${{ secrets.TOKEN_THETA }}
           GH_ALPACA: ${{ secrets.TOKEN_ALPACA }}
-
-  cloudflare:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          repository: yongtang/archive
-          token: ${{ secrets.TOKEN_ARCHIVE }}
-      - run: npx --yes wrangler@latest deploy --config .cloudflare/wrangler.jsonc
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

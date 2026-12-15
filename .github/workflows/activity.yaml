@@ -1,0 +1,36 @@
+---
+name: Activity
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 12 * * 1'
+permissions:
+  contents: read
+jobs:
+  activity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          token: ${{ secrets.TOKEN_ARCHIVE }}
+      - name: Create timestamped empty commit
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN_ARCHIVE }}
+        run: |
+          user="$(curl -fsS \
+            -H 'Accept: application/vnd.github+json' \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H 'X-GitHub-Api-Version: 2022-11-28' \
+            https://api.github.com/user)"
+          login="$(jq -er '.login' <<< "$user")"
+          id="$(jq -er '.id | tostring' <<< "$user")"
+          email="$(jq -r '.email // empty' <<< "$user")"
+          if [[ -z "$email" ]]; then
+            email="${id}+${login}@users.noreply.github.com"
+          fi
+          timestamp="$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+          git config user.name "$login"
+          git config user.email "$email"
+          git commit --allow-empty -m "Action: ${timestamp}"
+          git push origin HEAD:main
