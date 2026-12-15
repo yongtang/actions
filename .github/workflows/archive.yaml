@@ -18,3 +18,4 @@ jobs:
           GH_TOKEN: ${{ secrets.TOKEN_ARCHIVE }}
           GH_THETA: ${{ secrets.TOKEN_THETA }}
           GH_ALPACA: ${{ secrets.TOKEN_ALPACA }}
+          GH_MASSIVE: ${{ secrets.TOKEN_MASSIVE }}
